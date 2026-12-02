@@ -1,3 +1,5 @@
+import { parseGuidePrice } from '../prices.js';
+
 export async function scrapeSavills(page) {
   const deals = [];
 
@@ -43,8 +45,7 @@ export async function scrapeSavills(page) {
       for (const lot of lots) {
         if (!lot.address || !lot.guide_price_text) continue;
 
-        const priceDigits = lot.guide_price_text.replace(/[^0-9]/g, '');
-        const askingPrice = priceDigits ? parseInt(priceDigits, 10) : null;
+        const askingPrice = parseGuidePrice(lot.guide_price_text);
 
         let auctionDateText = null;
         const dateLine = lot.features.find(f => /^to be offered on/i.test(f));

@@ -12,6 +12,8 @@
  *
  * Columns written match the Supabase `deals` table exactly (same as Savills).
  */
+import { parseGuidePrice } from '../prices.js';
+
 const BASE = 'https://www.btgeddisonspropertyauctions.com';
 const LIST_URL = `${BASE}/properties`;
 const TILE = '[data-listing-tile]';
@@ -78,7 +80,7 @@ export async function scrapeBtgEddisons(page) {
         source: 'BTG Eddisons',
         address: t.address,
         postcode: extractPostcode(t.address),
-        asking_price: parsePrice(t.price_text),
+        asking_price: parseGuidePrice(t.price_text),
         guide_price_text: t.price_text,
         auction_type: t.auction_format || 'Auction',
         auction_date_text: auctionDate,
@@ -104,13 +106,6 @@ function extractPostcode(text) {
   if (!text) return null;
   const match = text.match(/[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}/i);
   return match ? match[0].toUpperCase() : null;
-}
-
-// "Guide Price: £185,000+" -> 185000 ; "Available for £175,000" -> 175000
-function parsePrice(text) {
-  if (!text) return null;
-  const match = text.replace(/,/g, '').match(/£\s*(\d+)/);
-  return match ? Number(match[1]) : null;
 }
 
 // Works out the auction date for a BTG lot and returns it as e.g. "28 October 2026".

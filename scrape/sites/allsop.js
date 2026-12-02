@@ -11,6 +11,8 @@
  *
  * Columns written match the Supabase `deals` table exactly (same as Savills).
  */
+import { parseGuidePrice } from '../prices.js';
+
 const BASE = 'https://www.allsop.co.uk';
 const SEARCH_URL = `${BASE}/property-search?available_only=true&lot_type=residential&view=list`;
 const CARD = '.__lot_container';
@@ -65,7 +67,7 @@ export async function scrapeAllsop(page) {
       seen.add(key);
       newOnThisPage++;
 
-      const priceDigits = parsePrice(c.price_text);
+      const priceDigits = parseGuidePrice(c.price_text);
       const notes = [c.headline, c.tenure_note, ...c.features].filter(Boolean).join(' | ');
 
       all.push({
@@ -96,11 +98,4 @@ function extractPostcode(text) {
   if (!text) return null;
   const match = text.match(/[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}/i);
   return match ? match[0].toUpperCase() : null;
-}
-
-// "£650,000+ " -> 650000 ; "Refer to Auctioneer" -> null
-function parsePrice(text) {
-  if (!text) return null;
-  const match = text.replace(/,/g, '').match(/£\s*(\d+)/);
-  return match ? Number(match[1]) : null;
 }
