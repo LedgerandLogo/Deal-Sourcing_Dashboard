@@ -137,21 +137,6 @@ export default function DealsPage() {
         <span>Guide prices est. 25%+ below market value</span>
       </div>
 
-      <div style={{ background: '#fff', borderBottom: '1px solid #e8e8e8', padding: '1.5rem' }}>
-        <div style={{ maxWidth: 960, margin: '0 auto', display: 'flex', flexWrap: 'wrap', gap: '1.5rem 2.5rem', justifyContent: 'center' }}>
-          {[
-            { title: 'The full address', text: 'Every deal\u2019s exact location, released once you register.' },
-            { title: 'The comparables behind each value', text: 'See the Land Registry sales our estimated market value is based on.' },
-            { title: 'Free, no obligation', text: 'Registering costs nothing and you are not committed to buy.' },
-          ].map(item => (
-            <div key={item.title} style={{ flex: '1 1 230px', maxWidth: 290 }}>
-              <div style={{ fontSize: 15, fontWeight: 700, color: '#1a3c5e', marginBottom: 4 }}>{item.title}</div>
-              <div style={{ fontSize: 13, color: '#555', lineHeight: 1.55 }}>{item.text}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-
       {!loading && totalActive > 0 && (
         <div style={{ maxWidth: 960, margin: '1.75rem auto 0', padding: '0 1.5rem' }}>
           <div style={{ position: 'relative' }}>
